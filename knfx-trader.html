@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KNFX Trader | Elite Trading Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --carbon: #0a0a0a;
+    --carbon-mid: #111111;
+    --carbon-light: #1a1a1a;
+    --carbon-border: #222222;
+    --neon: #ff6b00;
+    --neon-bright: #ff8c00;
+    --neon-glow: rgba(255,107,0,0.18);
+    --neon-glow-strong: rgba(255,107,0,0.4);
+    --gold: #e8a020;
+    --silver: #9aa0aa;
+    --white: #f0f0f0;
+    --white-dim: #aaaaaa;
+    --green: #00e676;
+    --red: #ff1744;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--carbon);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    overflow-x: hidden;
+  }
+
+  /* ── TICKER STRIP ── */
+  .ticker-strip {
+    background: var(--carbon-mid);
+    border-bottom: 1px solid var(--neon);
+    padding: 8px 0;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+  }
+  .ticker-item { color: var(--white-dim); }
+  .ticker-item span { color: var(--green); margin-left: 6px; }
+  .ticker-item .down { color: var(--red); }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 33px;
+    width: 100%;
+    z-index: 999;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--carbon-border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .logo span { color: var(--neon); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--silver);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--neon); }
+  .nav-cta {
+    background: var(--neon);
+    color: #000;
+    padding: 10px 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--neon-bright); transform: scale(1.04); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 97px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(255,107,0,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,107,0,0.05) 0%, transparent 60%),
+      linear-gradient(180deg, #0a0a0a 0%, #0d0d0d 100%);
+  }
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,107,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 5% 0 7%;
+    max-width: 750px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--neon-glow);
+    border: 1px solid var(--neon);
+    padding: 6px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--neon);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--neon);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:0.5;transform:scale(1.5)}
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(58px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em {
+    display: block;
+    font-style: normal;
+    -webkit-text-stroke: 1px var(--neon);
+    color: transparent;
+  }
+  .hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--silver);
+    max-width: 520px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--neon);
+    color: #000;
+    padding: 16px 36px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--neon-bright); transform: translateY(-2px); box-shadow: 0 12px 40px var(--neon-glow-strong); }
+  .btn-outline {
+    border: 1px solid var(--carbon-border);
+    color: var(--white);
+    padding: 16px 36px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--neon); color: var(--neon); }
+
+  .hero-stats {
+    position: absolute;
+    right: 6%;
+    bottom: 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-card {
+    background: var(--carbon-mid);
+    border: 1px solid var(--carbon-border);
+    border-left: 3px solid var(--neon);
+    padding: 18px 28px;
+    min-width: 180px;
+  }
+  .stat-card .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--neon);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .stat-card .lbl {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--silver);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── DISCLAIMER BANNER ── */
+  .disclaimer-banner {
+    background: rgba(255,23,68,0.08);
+    border-top: 1px solid rgba(255,23,68,0.3);
+    border-bottom: 1px solid rgba(255,23,68,0.3);
+    padding: 14px 5%;
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: #ff6b6b;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 7%; }
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--neon);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 68px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--silver);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon), transparent);
+    margin: 20px 0 50px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--carbon-mid);
+    border-top: 1px solid var(--carbon-border);
+    border-bottom: 1px solid var(--carbon-border);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-right { display: flex; flex-direction: column; gap: 20px; }
+  .about-point {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--carbon-light);
+    border: 1px solid var(--carbon-border);
+    border-left: 3px solid var(--neon);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .about-point:hover { box-shadow: 0 0 30px var(--neon-glow); }
+  .ap-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--neon);
+    min-width: 36px;
+    line-height: 1;
+  }
+  .ap-text strong { display: block; font-size: 15px; margin-bottom: 4px; letter-spacing: 1px; }
+  .ap-text p { font-size: 13px; color: var(--silver); line-height: 1.5; }
+
+  .return-highlight {
+    background: linear-gradient(135deg, #1a0d00, #0f0f0f);
+    border: 1px solid var(--neon);
+    padding: 36px;
+    margin-top: 10px;
+    text-align: center;
+    box-shadow: 0 0 60px var(--neon-glow);
+  }
+  .return-highlight .big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--neon);
+    line-height: 1;
+    letter-spacing: 4px;
+    text-shadow: 0 0 40px var(--neon-glow-strong);
+  }
+  .return-highlight .sub { font-size: 13px; letter-spacing: 3px; color: var(--silver); text-transform: uppercase; }
+
+  /* ── FOCUS SECTORS ── */
+  #sectors { background: var(--carbon); }
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 0;
+  }
+  .sector-card {
+    background: var(--carbon-mid);
+    border: 1px solid var(--carbon-border);
+    padding: 32px 24px;
+    text-align: center;
+    cursor: default;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .sector-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--neon);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .sector-card:hover { background: var(--carbon-light); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .sector-card:hover::before { transform: scaleX(1); }
+  .sector-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+  .sector-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; }
+  .sector-sub { font-size: 12px; color: var(--silver); margin-top: 6px; letter-spacing: 1px; }
+
+  /* ── WATCHLIST ── */
+  #watchlist {
+    background: var(--carbon-mid);
+    border-top: 1px solid var(--carbon-border);
+    border-bottom: 1px solid var(--carbon-border);
+  }
+  .watchlist-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+  }
+  .watchlist-table th {
+    text-align: left;
+    padding: 14px 20px;
+    color: var(--neon);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--neon);
+    background: var(--carbon-light);
+  }
+  .watchlist-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--carbon-border);
+    color: var(--white-dim);
+  }
+  .watchlist-table tr:hover td { background: var(--carbon-light); color: var(--white); }
+  .sr { color: var(--neon); font-weight: bold; }
+  .stock-badge {
+    display: inline-block;
+    background: var(--neon-glow);
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    padding: 2px 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+  /* ── CRYPTO ── */
+  #crypto { background: var(--carbon); }
+  .crypto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .crypto-card {
+    background: var(--carbon-mid);
+    border: 1px solid var(--carbon-border);
+    padding: 24px;
+    transition: all 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .crypto-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--neon-glow) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .crypto-card:hover { border-color: var(--neon); box-shadow: 0 0 30px var(--neon-glow); }
+  .crypto-card:hover::after { opacity: 1; }
+  .crypto-sym {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--neon);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+  .crypto-name { font-size: 14px; color: var(--white); font-weight: 600; margin: 4px 0; position: relative; z-index: 1; }
+  .crypto-desc { font-size: 12px; color: var(--silver); line-height: 1.5; position: relative; z-index: 1; }
+
+  /* ── PLATFORM FEATURES ── */
+  #features { background: var(--carbon-mid); border-top: 1px solid var(--carbon-border); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .feat-card {
+    padding: 30px;
+    background: var(--carbon-light);
+    border: 1px solid var(--carbon-border);
+    transition: all 0.25s;
+    position: relative;
+  }
+  .feat-card:hover { border-color: var(--neon); transform: translateY(-4px); }
+  .feat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--carbon-border);
+    line-height: 1;
+    position: absolute;
+    top: 16px; right: 20px;
+    letter-spacing: 2px;
+    transition: color 0.25s;
+  }
+  .feat-card:hover .feat-num { color: var(--neon-glow-strong); }
+  .feat-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+  .feat-title { font-size: 17px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .feat-desc { font-size: 13px; color: var(--silver); line-height: 1.6; }
+
+  /* ── TRUST / SAFETY ── */
+  #trust { background: var(--carbon); }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .trust-items { display: flex; flex-direction: column; gap: 20px; }
+  .trust-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 22px;
+    background: var(--carbon-mid);
+    border: 1px solid var(--carbon-border);
+    transition: border-color 0.2s;
+  }
+  .trust-item:hover { border-color: var(--neon); }
+  .trust-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .trust-title { font-size: 15px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+  .trust-txt { font-size: 13px; color: var(--silver); line-height: 1.5; }
+  .sebi-box {
+    background: linear-gradient(135deg, #1a0000, #0f0f0f);
+    border: 1px solid rgba(255,23,68,0.4);
+    padding: 36px;
+    text-align: center;
+  }
+  .sebi-box .sebi-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: #ff1744;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+  .sebi-box p { font-size: 14px; color: #ff8080; line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--carbon-mid); border-top: 1px solid var(--carbon-border); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 22px 26px;
+    background: var(--carbon-light);
+    border: 1px solid var(--carbon-border);
+    border-left: 3px solid var(--neon);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+  .contact-item:hover { box-shadow: 0 0 30px var(--neon-glow); color: var(--neon); }
+  .ci-icon { font-size: 24px; }
+  .ci-label { font-size: 11px; letter-spacing: 3px; color: var(--silver); text-transform: uppercase; }
+  .ci-val { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+  .contact-tagline .section-title { font-size: clamp(36px,4vw,56px); }
+  .contact-tagline p { color: var(--silver); font-size: 15px; line-height: 1.7; margin-top: 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    border-top: 1px solid var(--carbon-border);
+    padding: 40px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer .logo { font-size: 24px; }
+  footer p { font-size: 12px; color: var(--silver); letter-spacing: 1px; }
+  footer .disclaimer { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #555; max-width: 500px; line-height: 1.5; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid, .trust-grid, .contact-grid, .two-col { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 40px; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; padding: 0 5% 60px; }
+    .hero-content { padding: 40px 5% 0; }
+    .hero { flex-direction: column; align-items: flex-start; }
+    .nav-links { display: none; }
+    nav { padding: 0 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-strip">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">SUZLON ENERGY <span>▲ 2.4%</span></span>
+    <span class="ticker-item">ADANI POWER <span>▲ 1.8%</span></span>
+    <span class="ticker-item">WIPRO <span>▲ 0.9%</span></span>
+    <span class="ticker-item">GMR AIRPORTS <span>▲ 3.1%</span></span>
+    <span class="ticker-item">NHPC <span>▲ 1.2%</span></span>
+    <span class="ticker-item">BITCOIN <span>▲ 2.7%</span></span>
+    <span class="ticker-item">ETHEREUM <span class="down">▼ 0.5%</span></span>
+    <span class="ticker-item">SOLANA <span>▲ 4.2%</span></span>
+    <span class="ticker-item">IFCI <span>▲ 1.6%</span></span>
+    <span class="ticker-item">FINEOTEX <span class="down">▼ 0.3%</span></span>
+    <span class="ticker-item">PATEL ENG <span>▲ 2.0%</span></span>
+    <span class="ticker-item">XRP <span>▲ 3.8%</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">SUZLON ENERGY <span>▲ 2.4%</span></span>
+    <span class="ticker-item">ADANI POWER <span>▲ 1.8%</span></span>
+    <span class="ticker-item">WIPRO <span>▲ 0.9%</span></span>
+    <span class="ticker-item">GMR AIRPORTS <span>▲ 3.1%</span></span>
+    <span class="ticker-item">NHPC <span>▲ 1.2%</span></span>
+    <span class="ticker-item">BITCOIN <span>▲ 2.7%</span></span>
+    <span class="ticker-item">ETHEREUM <span class="down">▼ 0.5%</span></span>
+    <span class="ticker-item">SOLANA <span>▲ 4.2%</span></span>
+    <span class="ticker-item">IFCI <span>▲ 1.6%</span></span>
+    <span class="ticker-item">FINEOTEX <span class="down">▼ 0.3%</span></span>
+    <span class="ticker-item">PATEL ENG <span>▲ 2.0%</span></span>
+    <span class="ticker-item">XRP <span>▲ 3.8%</span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">KNFX<span>.</span>TRADER</div>
+  <ul class="nav-links">
+    <li><a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});return false;">About</a></li>
+    <li><a href="#sectors" onclick="document.getElementById('sectors').scrollIntoView({behavior:'smooth'});return false;">Sectors</a></li>
+    <li><a href="#watchlist" onclick="document.getElementById('watchlist').scrollIntoView({behavior:'smooth'});return false;">Watchlist</a></li>
+    <li><a href="#crypto" onclick="document.getElementById('crypto').scrollIntoView({behavior:'smooth'});return false;">Crypto</a></li>
+    <li><a href="#features" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});return false;">Platform</a></li>
+    <li><a href="#trust" onclick="document.getElementById('trust').scrollIntoView({behavior:'smooth'});return false;">Trust</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/917668749339?text=Hi%20KNFX%20Trader%2C%20I%27d%20like%20to%20connect!" target="_blank">Connect Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>LIVE — MARKET OPEN</div>
+    <h1>
+      ELITE<br>TRADING
+      <em>INTELLIGENCE</em>
+    </h1>
+    <p>6 years of precision in Indian equities, Forex &amp; Crypto. We think like Gen Z, invest like millennials — delivering powerful, calculated returns for the top 1%.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/917668749339?text=Hi%20KNFX%20Trader%2C%20I%20want%20to%20join%20the%20network!" target="_blank" class="btn-primary">Join the Network</a>
+      <a href="#watchlist" class="btn-outline" onclick="document.getElementById('watchlist').scrollIntoView({behavior:'smooth'});return false;">View Watchlist</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="val">10%</div>
+      <div class="lbl">Target Monthly Return</div>
+    </div>
+    <div class="stat-card">
+      <div class="val">6 YRS</div>
+      <div class="lbl">Market Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="val">NRI+</div>
+      <div class="lbl">Top 1% Clientele</div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER BANNER -->
+<div class="disclaimer-banner">
+  ⚠ WE ARE NOT SEBI REGISTERED — This is not financial advice. All investments carry risk. Past performance does not guarantee future results.
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <div class="section-label">// Who We Are</div>
+      <h2 class="section-title">BUILT ON<br>CALCULATED<br>RISK</h2>
+      <div class="divider"></div>
+      <p class="section-sub">KNFX Trader is a trusted trading intelligence service with 6 years of deep market experience across Indian equities, Forex, and Cryptocurrency — trusted by NRIs and high-net-worth individuals.</p>
+      <div class="return-highlight" style="margin-top:40px;">
+        <div class="big">10%</div>
+        <div class="sub">Target Return Per Month</div>
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <div class="about-point">
+        <div class="ap-num">01</div>
+        <div class="ap-text">
+          <strong>6 Years of Experience</strong>
+          <p>Deep expertise in Indian Stock Market, Forex, and Crypto — navigating all conditions.</p>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="ap-num">02</div>
+        <div class="ap-text">
+          <strong>Monthly Target Planning</strong>
+          <p>We plan the whole month's targets in advance — structured, disciplined, transparent.</p>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="ap-num">03</div>
+        <div class="ap-text">
+          <strong>Think Gen Z. Invest Millennial.</strong>
+          <p>Agile mindset, powerful frameworks — delivering returns that outpace the market.</p>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="ap-num">04</div>
+        <div class="ap-text">
+          <strong>Full Cash System Security</strong>
+          <p>Your payments are fully protected. We operate with 100% transparent cash security protocols.</p>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="ap-num">05</div>
+        <div class="ap-text">
+          <strong>News Trading</strong>
+          <p>We leverage real-time news events with calculated risk strategies for optimal entry and exit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors">
+  <div class="reveal">
+    <div class="section-label">// Investment Focus</div>
+    <h2 class="section-title">SECTORS WE<br>DOMINATE</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="sectors-grid reveal">
+    <div class="sector-card">
+      <span class="sector-icon">⚡</span>
+      <div class="sector-name">Green Energy</div>
+      <div class="sector-sub">Future Power Sector</div>
+    </div>
+    <div class="sector-card">
+      <span class="sector-icon">🤖</span>
+      <div class="sector-name">AI & Tech</div>
+      <div class="sector-sub">Artificial Intelligence</div>
+    </div>
+    <div class="sector-card">
+      <span class="sector-icon">🏎</span>
+      <div class="sector-name">Motorsport</div>
+      <div class="sector-sub">High-Performance Companies</div>
+    </div>
+    <div class="sector-card">
+      <span class="sector-icon">🏗</span>
+      <div class="sector-name">Infrastructure</div>
+      <div class="sector-sub">India's Growth Engine</div>
+    </div>
+    <div class="sector-card">
+      <span class="sector-icon">🥈</span>
+      <div class="sector-name">Silver ETF</div>
+      <div class="sector-sub">Precious Metals</div>
+    </div>
+    <div class="sector-card">
+      <span class="sector-icon">🏦</span>
+      <div class="sector-name">Banking</div>
+      <div class="sector-sub">Financial Sector</div>
+    </div>
+  </div>
+</section>
+
+<!-- WATCHLIST -->
+<section id="watchlist">
+  <div class="reveal">
+    <div class="section-label">// Curated by KNFX Trader</div>
+    <h2 class="section-title">TOP STOCKS<br>WATCHLIST</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="two-col reveal">
+    <table class="watchlist-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Stock Name</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sr">01</td>
+          <td>Suzlon Energy</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">02</td>
+          <td>Patel Engineering</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">03</td>
+          <td>GMR Airports</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">04</td>
+          <td>NHPC</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">05</td>
+          <td>Fineotex Chemical</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">06</td>
+          <td>IFCI</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="watchlist-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Stock Name</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sr">07</td>
+          <td>Cupid</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">08</td>
+          <td>Websol Energy System</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">09</td>
+          <td>IOL Chemicals & Pharma</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">10</td>
+          <td>SBC Exports</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">11</td>
+          <td>Adani Power</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+        <tr>
+          <td class="sr">12</td>
+          <td>Wipro</td>
+          <td><span class="stock-badge">WATCH</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CRYPTO -->
+<section id="crypto">
+  <div class="reveal">
+    <div class="section-label">// Digital Assets</div>
+    <h2 class="section-title">CRYPTO<br>INTELLIGENCE</h2>
+    <div class="divider"></div>
+    <p class="section-sub" style="margin-bottom:40px;">Essential cryptocurrency profiles tracked by KNFX Trader — from store-of-value assets to high-speed layer-1 blockchains.</p>
+  </div>
+  <div class="crypto-grid reveal">
+    <div class="crypto-card">
+      <div class="crypto-sym">BTC</div>
+      <div class="crypto-name">Bitcoin</div>
+      <div class="crypto-desc">The original & largest cryptocurrency — decentralized digital store of value.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">ETH</div>
+      <div class="crypto-name">Ethereum</div>
+      <div class="crypto-desc">Leading blockchain for dApps, smart contracts & DeFi ecosystems.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">USDT</div>
+      <div class="crypto-name">Tether</div>
+      <div class="crypto-desc">Largest stablecoin maintaining a 1:1 peg with the U.S. dollar.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">BNB</div>
+      <div class="crypto-name">Binance Coin</div>
+      <div class="crypto-desc">Native token powering BNB Chain and the Binance exchange ecosystem.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">XRP</div>
+      <div class="crypto-name">Ripple</div>
+      <div class="crypto-desc">Digital asset for fast, low-cost cross-border payment settlements.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">USDC</div>
+      <div class="crypto-name">USD Coin</div>
+      <div class="crypto-desc">Regulated, fiat-collateralized stablecoin pegged to the US dollar.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">SOL</div>
+      <div class="crypto-name">Solana</div>
+      <div class="crypto-desc">High-speed layer-1 blockchain known for fast transactions & scalability.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">TRX</div>
+      <div class="crypto-name">TRON</div>
+      <div class="crypto-desc">Decentralized network focused on content sharing & low-cost transactions.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">DOGE</div>
+      <div class="crypto-name">Dogecoin</div>
+      <div class="crypto-desc">Originally a meme — now one of the most widely held & traded crypto assets.</div>
+    </div>
+    <div class="crypto-card">
+      <div class="crypto-sym">ADA</div>
+      <div class="crypto-name">Cardano</div>
+      <div class="crypto-desc">Proof-of-stake blockchain focused on security, sustainability & scalability.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM FEATURES -->
+<section id="features">
+  <div class="reveal">
+    <div class="section-label">// Platform Capabilities</div>
+    <h2 class="section-title">WHAT WE<br>DELIVER</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feat-card">
+      <div class="feat-num">01</div>
+      <span class="feat-icon">📅</span>
+      <div class="feat-title">Economic Calendars & Alerts</div>
+      <div class="feat-desc">Built-in economic event tracking with real-time alerts — never miss a market-moving announcement.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">02</div>
+      <span class="feat-icon">🛡</span>
+      <div class="feat-title">Risk Management Tools</div>
+      <div class="feat-desc">Robust frameworks for position sizing, stop-losses, and portfolio protection.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">03</div>
+      <span class="feat-icon">👥</span>
+      <div class="feat-title">Social Trading & Community</div>
+      <div class="feat-desc">Collaborative intelligence — trade alongside a trusted community of professionals.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">04</div>
+      <span class="feat-icon">📱</span>
+      <div class="feat-title">Mobile & Desktop Synergy</div>
+      <div class="feat-desc">Seamless sync across all devices — your portfolio, always in your hands.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">05</div>
+      <span class="feat-icon">📚</span>
+      <div class="feat-title">Educational Resources</div>
+      <div class="feat-desc">Rich analysis, research reports, and learning materials to sharpen your edge.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">06</div>
+      <span class="feat-icon">⚡</span>
+      <div class="feat-title">Seamless Order Execution</div>
+      <div class="feat-desc">Lightning-fast execution with minimal slippage — precision at every entry and exit.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">07</div>
+      <span class="feat-icon">💰</span>
+      <div class="feat-title">Transparent Fees</div>
+      <div class="feat-desc">No hidden charges. Fully transparent fee structures and margin rates — always.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">08</div>
+      <span class="feat-icon">📊</span>
+      <div class="feat-title">Real-Time Market Data</div>
+      <div class="feat-desc">Live screeners, live quotes, and live data — the pulse of the market, always on.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">09</div>
+      <span class="feat-icon">📈</span>
+      <div class="feat-title">Powerful Charting Tools</div>
+      <div class="feat-desc">Advanced technical analysis with full suite of indicators, patterns, and drawing tools.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">10</div>
+      <span class="feat-icon">🎛</span>
+      <div class="feat-title">Customizable Interface</div>
+      <div class="feat-desc">Intuitive, fully customizable UI — built around how YOU trade.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="trust-grid">
+    <div class="reveal">
+      <div class="section-label">// Client Safety</div>
+      <h2 class="section-title">YOUR TRUST.<br>OUR<br>FOUNDATION.</h2>
+      <div class="divider"></div>
+      <p class="section-sub">We prioritize client security above everything. Here's how to verify any trading service — including ours — before committing.</p>
+      <div class="sebi-box" style="margin-top:40px;">
+        <div class="sebi-heading">NOT SEBI REG.</div>
+        <p>KNFX Trader is not registered with SEBI. This service is for informational and educational purposes. Please exercise due diligence and consult a registered financial advisor before investing.</p>
+      </div>
+    </div>
+    <div class="trust-items reveal">
+      <div class="trust-item">
+        <span class="trust-icon">🔒</span>
+        <div>
+          <div class="trust-title">Verify URL & SSL Security</div>
+          <div class="trust-txt">Always check for HTTPS and a valid SSL certificate before sharing any personal or financial information.</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">🛡</span>
+        <div>
+          <div class="trust-title">Evaluate Security Features</div>
+          <div class="trust-txt">Look for two-factor authentication, encrypted communications, and secure payment gateways.</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">📄</span>
+        <div>
+          <div class="trust-title">Look for Transparent Policies</div>
+          <div class="trust-txt">Legitimate services clearly display terms, conditions, refund policies, and fee structures.</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">⚠️</span>
+        <div>
+          <div class="trust-title">Beware of "Get Rich Quick"</div>
+          <div class="trust-txt">No system guarantees profits. Be cautious of anyone promising zero-risk, guaranteed returns without risk disclosures.</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">💵</span>
+        <div>
+          <div class="trust-title">Full Cash System Security</div>
+          <div class="trust-txt">KNFX Trader operates with a secure, transparent cash system — your payment security is our priority.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-tagline reveal">
+      <div class="section-label">// Get In Touch</div>
+      <h2 class="section-title">READY TO<br>TRADE<br>SMARTER?</h2>
+      <div class="divider"></div>
+      <p>Join a community of NRI investors and top-tier traders who trust KNFX Trader for consistent, calculated market intelligence. Reach out via WhatsApp or email — we respond fast.</p>
+      <div style="margin-top:40px;padding:24px;background:var(--carbon-light);border:1px solid var(--carbon-border);border-left:3px solid var(--neon);">
+        <div style="font-size:11px;letter-spacing:3px;color:var(--neon);margin-bottom:10px;">CUSTOMER SUPPORT</div>
+        <a href="https://wa.me/917304890631?text=Hi%2C%20I%20need%20support%20from%20KNFX%20Trader" target="_blank" style="font-family:'Share Tech Mono',monospace;font-size:20px;letter-spacing:2px;color:var(--white);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--white)'">+91 7304890631 💬</a>
+      </div>
+    </div>
+    <div class="contact-items reveal">
+      <a class="contact-item" href="https://wa.me/917668749339?text=Hi%20KNFX%20Trader%2C%20I%27m%20interested%20in%20your%20services!" target="_blank">
+        <span class="ci-icon">💬</span>
+        <div>
+          <div class="ci-label">WhatsApp / Phone — Tap to Chat</div>
+          <div class="ci-val">+91 76687 49339</div>
+        </div>
+      </a>
+      <a class="contact-item" href="mailto:traderknfx@gmail.com">
+        <span class="ci-icon">✉️</span>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-val">traderknfx@gmail.com</div>
+        </div>
+      </a>
+      <div style="background:var(--carbon-light);border:1px solid var(--carbon-border);padding:30px;">
+        <div style="font-size:11px;letter-spacing:3px;color:var(--neon);margin-bottom:16px;">HOURS OF OPERATION</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--silver);line-height:2;">
+          Mon – Fri &nbsp;|&nbsp; 9:00 AM – 6:00 PM IST<br>
+          Sat &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp; 10:00 AM – 2:00 PM IST<br>
+          Sun &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp; Closed
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo">KNFX<span style="color:var(--neon)">.</span>TRADER</div>
+    <p style="margin-top:8px;font-size:11px;color:#555;">© 2026 KNFX Trader. All rights reserved.</p>
+  </div>
+  <div class="disclaimer">
+    ⚠ KNFX Trader is NOT SEBI registered. All content is for informational and educational purposes only. Trading in stocks, forex, and cryptocurrencies carries significant risk. Past performance does not guarantee future results. Please consult a SEBI-registered financial advisor before making investment decisions.
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // Stagger children of reveal grids
+  document.querySelectorAll('.features-grid, .crypto-grid, .sectors-grid, .trust-items, .about-right').forEach(grid => {
+    grid.querySelectorAll(':scope > *').forEach((child, i) => {
+      child.style.transitionDelay = (i * 0.07) + 's';
+    });
+  });
+</script>
+</body>
+</html>
